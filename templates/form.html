@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2>{{ titulo }}</h2>
+
+<form method="post" action="{{ accion }}" class="formulario" novalidate>
+    <label>Nombre del solicitante *
+        <input type="text" name="solicitante" value="{{ datos['solicitante'] }}">
+    </label>
+
+    <label>Descripción *
+        <textarea name="descripcion" rows="4">{{ datos['descripcion'] }}</textarea>
+    </label>
+
+    <label>Categoría *
+        <select name="categoria">
+            <option value="">-- Selecciona --</option>
+            {% for c in categorias %}
+                <option value="{{ c }}" {% if c == datos['categoria'] %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Fecha *
+        <input type="date" name="fecha" value="{{ datos['fecha'] }}">
+    </label>
+
+    <label>Estado *
+        <select name="estado">
+            {% for e in estados %}
+                <option value="{{ e }}" {% if e == datos['estado'] %}selected{% endif %}>{{ e }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <div class="botones">
+        <button type="submit" class="btn">Guardar</button>
+        <a href="{{ url_for('index') }}">Cancelar</a>
+    </div>
+</form>
+
+{% endblock %}
