@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {% block contenido %}
 
+<!-- Plantilla reutilizable tanto para crear como para editar una solicitud -->
 <h2>{{ titulo }}</h2>
 
+<!-- novalidate permite que la validación la controle el servidor en app.py y muestre mensajes flash -->
 <form method="post" action="{{ accion }}" class="formulario" novalidate>
     <label>Nombre del solicitante *
         <input type="text" name="solicitante" value="{{ datos['solicitante'] }}">

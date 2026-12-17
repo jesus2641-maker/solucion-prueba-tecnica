@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block contenido %}
 
+<!-- Formulario de búsqueda por solicitante y filtro por estado (envío por GET) -->
 <form method="get" class="filtros">
     <input type="text" name="q" placeholder="Buscar por solicitante" value="{{ q }}">
     <select name="estado">
@@ -13,6 +14,7 @@
     <a href="{{ url_for('index') }}">Limpiar</a>
 </form>
 
+<!-- Tabla principal de solicitudes registradas -->
 {% if solicitudes %}
 <table>
     <thead>
@@ -33,6 +35,7 @@
             <td>{{ s['categoria'] }}</td>
             <td>{{ s['fecha'] }}</td>
             <td>
+                <!-- Formulario rápido para actualizar el estado desde la tabla -->
                 <form method="post" action="{{ url_for('cambiar_estado', sol_id=s['id']) }}" class="estado-form">
                     <select name="estado">
                         {% for e in estados %}
@@ -44,6 +47,7 @@
             </td>
             <td class="acciones">
                 <a href="{{ url_for('editar', sol_id=s['id']) }}">Editar</a>
+                <!-- Eliminación por POST con confirmación previa del usuario -->
                 <form method="post" action="{{ url_for('eliminar', sol_id=s['id']) }}" onsubmit="return confirm('¿Eliminar esta solicitud?');">
                     <button type="submit" class="btn-peligro">Eliminar</button>
                 </form>

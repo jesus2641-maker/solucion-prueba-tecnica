@@ -4,19 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solicitudes internas</title>
+    <!-- Carga la hoja de estilos desde la carpeta static/ -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <!-- Encabezado común con enlace al inicio y acceso rápido a nueva solicitud -->
     <header>
         <h1><a href="{{ url_for('index') }}">Solicitudes internas</a></h1>
         <a class="btn" href="{{ url_for('nueva') }}">+ Nueva solicitud</a>
     </header>
     <main>
+        <!-- Bloque de mensajes flash (éxito o error) enviados desde Flask -->
         {% with mensajes = get_flashed_messages(with_categories=true) %}
             {% for categoria, mensaje in mensajes %}
                 <div class="alerta {{ categoria }}">{{ mensaje }}</div>
             {% endfor %}
         {% endwith %}
+        <!-- Contenido específico de cada página hija -->
         {% block contenido %}{% endblock %}
     </main>
 </body>
